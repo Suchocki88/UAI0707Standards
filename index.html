@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7.7 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 7.7: Democracy and Information Quality</div>
+            <div class="lesson-info">Chapter 7 Capstone | Discussion Day | Democratic Citizenship</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> This capstone discussion connects media literacy to democratic citizenship. Students examine how information quality affects democratic participation, exploring the concept of "shared reality" as a foundation for deliberation. The lesson covers journalism's democratic function, media ownership concentration, and campaign finance (including Citizens United). Through tiered discussions, students analyze information scenarios, systemic challenges, and the tension between free expression and political equality. The lesson introduces individual, platform, and systemic approaches to information quality, emphasizing that "media literacy is necessary but not sufficient." The capstone shift moves students from "consumer" (protect yourself) to "citizen" (take responsibility for information quality as a shared resource), with concrete actions: pause-and-verify, support local journalism, and practice gentle correction.
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 strongly aligns with Texas government, social studies, and English language arts standards through its focus on democratic citizenship, media's role in democracy, and civic responsibility.
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.19</div>
+                        <div class="standard-description">Evaluate the role of the media in American political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students evaluate journalism's democratic functions (investigating power, informing citizens, creating shared reality) and examine challenges including media ownership concentration, economic collapse of local journalism, and AI-generated content.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.11</div>
+                        <div class="standard-description">Analyze the roles and responsibilities of citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The capstone "consumer to citizen" shift defines citizen responsibilities: not spreading unverified content, supporting quality journalism, participating with good information, helping others navigate, advocating for better systems.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.14</div>
+                        <div class="standard-description">Analyze issues raised by judicial review in a constitutional government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students analyze Citizens United v. FEC and SpeechNow.org v. FEC, examining the constitutional tension between free expression and political equality in campaign finance.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.1</div>
+                        <div class="standard-description">Engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions on politically sensitive topics (campaign finance, media ownership) require respectful discourse. Discussion norms emphasize: critique ideas not people, steelman before disagreeing, distinguish facts from values.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses history-social science and English language arts standards through examination of democratic institutions, media, and civic participation.
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.8.3</div>
+                        <div class="standard-description">Explain the role of the media in a democratic society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students explain journalism's four democratic functions and analyze how media ownership, economic pressures, and AI-generated content affect journalism's ability to serve democracy.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.3.1</div>
+                        <div class="standard-description">Explain how civil society makes it possible for people, individually or in association with others, to bring their influence to bear on government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students examine how information quality affects citizens' ability to influence government, and how campaign finance structures shape whose voices reach voters.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions require effective collaboration on sensitive topics, using the Fact/Value/Policy analytical lens to structure deliberation about democracy and information quality.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses civics standards through analysis of democratic participation, media's role, and citizen responsibility.
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.8</div>
+                        <div class="standard-description">Explain the impact of media, individuals, and interest groups on monitoring and influencing government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students explain how media ownership concentration, campaign finance rules (Citizens United), and information quality affect who influences government and whose reality gets amplified.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.4</div>
+                        <div class="standard-description">Evaluate the obligations of citizens in a constitutional republic.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The "consumer to citizen" shift defines citizen obligations: not spreading misinformation, supporting quality journalism, participating informed by good information, advocating for better systems.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Whole class synthesis requires students to present their understanding of chapter takeaways, individual vs. collective action, and their role in maintaining information quality.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses social studies and English language arts standards through civic participation and media analysis.
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.A.5</div>
+                        <div class="standard-description">Describe and explain the roles that citizens can play in civic life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The lesson defines citizen roles in maintaining information quality: verification before sharing, supporting journalism, helping others navigate misinformation, advocating for systemic solutions.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions on politically sensitive topics require collaborative engagement with diverse perspectives, using discussion norms and the Fact/Value/Policy lens.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL3</div>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence and rhetoric.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students evaluate arguments for and against Citizens United, identifying the values and trade-offs each position accepts rather than simply advocating for one side.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses civics and government standards through examination of democratic participation and citizen responsibility.
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.1.12.E</div>
+                        <div class="standard-description">Analyze how the media influences society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students analyze media influence through multiple lenses: ownership concentration shaping priorities, economic pressures affecting local journalism, algorithmic personalization fragmenting shared reality.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.2.12.D</div>
+                        <div class="standard-description">Evaluate and demonstrate what makes competent and responsible citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The "consumer to citizen" framework defines responsible citizenship: three concrete actions (pause-and-verify, support journalism, gentle correction) demonstrate competent information citizenship.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions on sensitive topics require effective collaborative participation with explicit norms for productive discourse.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses civics and English language arts standards through democratic participation and collaborative discussion.
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.1.9-12</div>
+                        <div class="standard-description">Distinguish the rights, roles, and responsibilities of individuals and institutions in the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students distinguish responsibilities at three levels: individual (media literacy, verification habits), platform (moderation, transparency), and systemic (regulation, public policy). The lesson clarifies what each level can and cannot accomplish.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.6.9-12</div>
+                        <div class="standard-description">Describe how political parties, the media, and public interest groups both influence and reflect social and political interests.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students describe how media ownership and campaign finance structures influence what information reaches voters, whose voices are amplified, and how "shared reality" is shaped or fragmented.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses American government and English language arts standards through civic engagement and collaborative discussion.
+                    </div>
+                    
+                    <h3>American Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.16</div>
+                        <div class="standard-description">Analyze how the media influence the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students analyze media's influence through journalism's democratic functions, ownership concentration, economic pressures, and the challenge of AI-generated content flooding information environments.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.19</div>
+                        <div class="standard-description">Explain the role of citizens in the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The "consumer to citizen" shift explicitly defines citizen roles: not just protecting themselves from misinformation, but maintaining information quality as a shared resource for democratic participation.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions require collaborative engagement with controversial topics (campaign finance, media ownership) using structured norms and analytical frameworks.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses civics/government and English language arts standards through democratic citizenship and discussion.
+                    </div>
+                    
+                    <h3>Civics/Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG13</div>
+                        <div class="standard-description">Demonstrate knowledge of the operation of the media in a democratic society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students demonstrate knowledge of journalism's democratic operations (investigating power, informing citizens, creating shared reality) and challenges (ownership concentration, economic collapse, AI content).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG7</div>
+                        <div class="standard-description">Demonstrate knowledge of civil liberties and civil rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students examine the tension between free expression (First Amendment protection of political speech) and political equality in the Citizens United discussion.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions require engaging diverse perspectives on politically sensitive topics, using structured norms for productive discourse.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses civics and English language arts standards through democratic participation and media analysis.
+                    </div>
+                    
+                    <h3>Civics and Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.C&G.4.4</div>
+                        <div class="standard-description">Analyze the role of the media in politics.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students analyze media's political role through journalism's democratic functions, ownership concentration, campaign finance relationships, and the challenge of maintaining shared reality.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.C&G.2.3</div>
+                        <div class="standard-description">Analyze the roles of citizens in the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The "consumer to citizen" framework defines citizen roles in maintaining information quality—responsibilities that extend beyond voting to include verification, support for journalism, and advocacy for better systems.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses civics and English language arts standards through democratic citizenship and collaborative discussion.
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C3.3.1</div>
+                        <div class="standard-description">Explain how the media can influence public agenda, opinion, and policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students explain media influence through ownership structures, economic incentives, algorithmic personalization, and campaign finance—understanding how these shape what information reaches voters.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C2.1.1</div>
+                        <div class="standard-description">Explain the importance of civic participation as a citizen of the United States.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The lesson redefines civic participation to include information citizenship—maintaining shared reality through verification, supporting quality journalism, and advocating for systemic improvements.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses government and English standards through democratic participation and civic responsibility.
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.8</div>
+                        <div class="standard-description">The student will apply social science skills to understand the role of media in political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students understand media's political role through analysis of journalism's democratic functions, ownership concentration, and how information quality affects democratic participation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.9</div>
+                        <div class="standard-description">The student will apply social science skills to understand the process by which individuals can effectively participate in political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The lesson defines effective political participation as requiring both good information and responsibility for information quality—the "consumer to citizen" framework with concrete actions.</div>
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">The student will make planned oral presentations independently and in small groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Small group tiered discussions and whole class synthesis require planned oral presentation of analysis and conclusions about democratic information challenges.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses social studies and English language arts standards through civic engagement and collaborative discussion.
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS3.9-12</div>
+                        <div class="standard-description">Deliberate public issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions directly address public issues: media's democratic role, campaign finance policy, and what responsibilities citizens have for information quality. The Fact/Value/Policy lens structures deliberation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS4.9-12</div>
+                        <div class="standard-description">Analyze the origins, purposes, and impacts of constitutions, laws, and political systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students analyze Citizens United—the constitutional origins (First Amendment), purposes (protecting political speech), and impacts (unlimited spending, Super PACs, dark money).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 addresses U.S. Government and English language arts standards through democratic citizenship and civic responsibility.
+                    </div>
+                    
+                    <h3>U.S. Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">USG.5.3</div>
+                        <div class="standard-description">Analyze the influence of the media on political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students analyze media influence through ownership structures, journalism's democratic functions, economic challenges, and how AI-generated content affects information quality.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">USG.4.1</div>
+                        <div class="standard-description">Evaluate the role of citizens in civic life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The "consumer to citizen" framework evaluates expanded citizen roles: beyond voting to include verification habits, supporting journalism, helping others navigate misinformation, and advocating for better systems.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions on sensitive topics require effective collaboration, using structured norms and analytical frameworks to maintain productive discourse.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 strongly aligns with speaking/listening standards for collaborative discussion and civic discourse.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions require collaborative engagement on complex topics—analyzing information scenarios, systemic challenges, and campaign finance. Students build on others' ideas while navigating politically sensitive territory.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read and researched material under study.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students engage with substantial content before discussions—journalism's democratic role, campaign finance law, media ownership—enabling informed participation in tiered discussions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tier 3 discussion explicitly presents arguments on both sides of Citizens United, requiring students to synthesize perspectives on free expression vs. political equality rather than simply advocating.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.3</div>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence and rhetoric, assessing the stance, premises, links among ideas, word choice, points of emphasis, and tone used.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The Fact/Value/Policy analytical lens teaches students to evaluate reasoning by separating factual claims, value commitments, and policy proposals—improving evaluation of any speaker's argument.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Whole class synthesis requires students to present their chapter takeaways, conclusions about individual vs. collective action, and their role in maintaining information quality.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 strongly aligns with ISTE standards for digital citizenship and global collaboration.
+                    </div>
+                    
+                    <h3>2. Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.a</div>
+                        <div class="standard-description">Students cultivate and manage their digital identity and reputation and are aware of the permanence of their actions in the digital world.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The "consumer to citizen" shift emphasizes that sharing unverified content has consequences—students are vectors in the amplification system. Three concrete actions help students manage their digital citizenship.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology, including social interactions online.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Citizen responsibilities include not spreading unverified content and practicing "gentle correction"—modeling positive online behavior that maintains information quality as a shared resource.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.c</div>
+                        <div class="standard-description">Students demonstrate an understanding of and respect for the rights and obligations of using and sharing intellectual property.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students understand that supporting quality journalism (through subscriptions, attention, advocacy) is part of civic obligation—journalism has value that requires support.</div>
+                    </div>
+                    
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.c</div>
+                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions require constructive contribution toward understanding complex democratic challenges—using discussion norms and analytical frameworks to work effectively together.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.d</div>
+                        <div class="standard-description">Students explore local and global issues and use collaborative technologies to work with others to investigate solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Information quality in democracy is both local and global. Students explore solutions at individual, platform, and systemic levels, recognizing that collective action is required for structural problems.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 aligns with CSTA standards addressing impacts of computing on society and democratic participation.
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students evaluate computing's impact on democratic participation—algorithmic personalization fragmenting shared reality, AI-generated content flooding information environments, platforms profiting from engagement regardless of truth.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students consider platform solutions (content moderation, labeling AI content, reducing amplification) as ways to maximize beneficial effects of social media while minimizing harms to information quality.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-27</div>
+                        <div class="standard-description">Predict how computational innovations that have transformed the world might impact diverse populations differently.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students consider how AI and algorithmic personalization impact populations differently—communities in "news deserts" without local journalism, populations targeted by personalized misinformation, voices without resources drowned out by unlimited spending.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.7 strongly aligns with C3 Framework standards for civic engagement, deliberation, and taking informed action.
+                    </div>
+                    
+                    <h3>Dimension 2: Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.2.9-12</div>
+                        <div class="standard-description">Analyze the role of citizens in the U.S. political system, with attention to various theories of democracy, changes in Americans' participation over time, and alternative models from other countries.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students analyze citizen roles through the "consumer to citizen" framework—expanding from passive information consumption to active maintenance of information quality as shared democratic resource.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.5.9-12</div>
+                        <div class="standard-description">Evaluate citizens' and institutions' effectiveness in addressing social and political problems at the local, state, tribal, national, and/or international level.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students evaluate effectiveness of individual, platform, and systemic approaches to information quality—recognizing that media literacy is "necessary but not sufficient" and that different levels address different aspects of the problem.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.10.9-12</div>
+                        <div class="standard-description">Analyze the impact and the appropriate roles of personal interests and perspectives on the application of civic virtues, democratic principles, constitutional rights, and human rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> The Citizens United discussion directly analyzes tension between democratic principles (free expression vs. political equality) and how personal interests (media owners, large donors) affect democratic participation.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems; instances of such problems in multiple contexts; and challenges and opportunities faced by those trying to address these problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students use multiple lenses—civic (democracy requires shared reality), economic (journalism's business model collapse), legal (campaign finance law), technological (algorithmic personalization)—to understand information quality as a multi-dimensional democratic challenge.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems by engaging in self-reflection, strategy identification, and complex causal reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Students assess options at three levels (individual, platform, systemic), engage in self-reflection (what barriers prevent verification?), identify strategies (three concrete citizen actions), and reason about complex causation (why is no single approach sufficient?).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.8.9-12</div>
+                        <div class="standard-description">Apply a range of deliberative and democratic procedures to make decisions and take action in their classrooms and schools, and in out-of-school civic contexts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.7 Alignment:</strong> Tiered discussions apply deliberative procedures (discussion norms, Fact/Value/Policy lens, structured scenarios). The three concrete citizen actions extend to out-of-school civic contexts: pause-and-verify, support journalism, gentle correction.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
